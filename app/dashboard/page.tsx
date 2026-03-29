@@ -25,7 +25,7 @@ export default async function DashboardPage() {
     let recentRequests = recentRes.data || [];
 
     const metadataRole = (user.user_metadata?.role || user.app_metadata?.role || "").toLowerCase();
-    const isAdminEmail = user.email?.toLowerCase().includes("admin") || user.email?.toLowerCase().includes("amir");
+    const isAdminEmail = (user.email?.toLowerCase() || "").includes("admin") || (user.email?.toLowerCase() || "").includes("amir");
     const isAdmin = profileData?.role === "admin" || metadataRole === "admin" || isAdminEmail;
 
     // Filter recent if not admin
@@ -42,7 +42,7 @@ export default async function DashboardPage() {
                 completed: allRequests.filter(r => r.status === 'delivered').length
             }}
             recentRequests={recentRequests as Request[]}
-            isAdmin={isAdmin}
+            isAdmin={!!isAdmin}
         />
     );
 }
